@@ -1,0 +1,22 @@
+Consider the following declarations:
+
+int P[5];
+short Q[2];
+int **R[9];
+double *S[10];
+short *T[2];
+
+Fill in the following table describing the element size, the total size, and the
+address of element i for each of these arrays.
+
+
+ Array   | Element  size | Total size | Start address | Element i
+-------------------------------------------------------------------
+  P      |      4        |     20     |        xP     |   xP + 4 * i
+  Q      |      2        |     4      |        xQ     |   xQ + 2 * i
+  R      |      8        |     72     |        xR     |   xR + 8 * i
+  S      |      8        |     80     |        xS     |   xS + 8 * i
+  T      |      8        |     16     |        xT     |   xT + 8 * i
+
+
+

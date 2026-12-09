@@ -1,0 +1,61 @@
+Consider the following structure declaration:
+
+struct test {
+    short *p;
+    struct {
+        short x;
+        short y;
+    } s;
+    struct test *next;
+};
+
+This declaration illustrates that one structure can be embedded within another,
+just as arrays can be embedded within structures and arrays can be embedded within arrays.
+The following procedure (with some expressions omitted) operates on this structure:
+
+void st_init(struct test *st) {
+    st->s.y = ___;
+    st->p = ___;
+    st->next = ___;
+}
+
+A. What are the offsets (in bytes) of the following fields?
+p:       0 
+s.x:     8
+s.y:     12
+next:    16
+
+
+------------------------------------------------------------------------------------------------------------
+| 0 | 1 | 2 |  3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | ...
+-------------------------------------------------------------------------------------------------------------
+  p                            |  s.x  |    s.y  |    next
+  ------------------------------   -----     -----    ------------------------------...
+             size                   sz        sz                                           sz
+
+B. How many total bytes does the structure require?
+
+24 bytes
+
+C. The compiler generates the following assembly code for st_init:
+
+// void st_init(struct test *st)
+// st in %rdi
+
+1 st_init:
+2 movl 8(%rdi), %eax         ;; get st->s.x
+3 movl %eax, 10(%rdi)        ;; st->s.y = st->s.sx
+4 leaq 10(%rdi), %rax        ;; get &st->s.y
+5 movq %rax, (%rdi)          ;; s->p = &st->s.y
+6 movq %rdi, 12(%rdi)        ;; st->next = st
+7 ret
+
+On the basis of this information, fill in the missing expressions in the code
+for st_init.
+
+void st_init(struct test *st) {
+    st->s.y = st->s.x;
+    st->p = &st->s.y;
+    st->next = st;
+}
+

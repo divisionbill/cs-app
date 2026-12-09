@@ -1,0 +1,41 @@
+The following code transposes the elements of an M × M array, where M is a
+constant defined by #define:
+
+```c
+void transpose(long A[M][M]) {
+    long i, j;
+    for (i = 0; i < M; i++)
+        for (j = 0; j < i; j++) {
+            long t = A[i][j];
+            A[i][j] = A[j][i];
+            A[j][i] = t;
+        }
+    }
+}
+```
+
+When compiled with optimization level -O1, gcc generates the following code
+for the inner loop of the function:
+
+1 .L6:
+2 movq (%rdx), %rcx            ;; copy A[i][j] to %rcx
+3 movq (%rax), %rsi            ;; copy A[j][j] to %rsi
+4 movq %rsi, (%rdx)            ;; A[i][j] = %rsi
+5 movq %rcx, (%rax)            ;; a[j][i] = %rcx
+6 addq $8, %rdx                ;; j++
+7 addq $120, %rax              ;; i++
+8 cmpq %rdi, %rax              ;; i != M
+9 jne .L6
+
+We can see that gcc has converted the array indexing to pointer code.
+
+A. Which register holds a pointer to array element A[i][j]?
+%rdx
+
+B. Which register holds a pointer to array element A[j][i]?
+%rax
+
+C. What is the value of M?
+
+No idea
+

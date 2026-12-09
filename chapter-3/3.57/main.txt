@@ -1,0 +1,42 @@
+
+
+Function funct3 has the following prototype:
+double funct3(int *ap, double b, long c, float *dp);
+For this function, gcc generates the following code:
+
+// double funct3(int *ap, double b, long c, float *dp)
+// ap in %rdi, b in %xmm0, c in %rsi, dp in %rdx
+
+1 funct3:
+2 vmovss (%rdx), %xmm1                       ;; float a = *dp;
+3 vcvtsi2sd (%rdi), %xmm2, %xmm2             ;; double ap_d = (double)*ap
+4 vucomisd %xmm2, %xmm0                      ;; apd:b
+5 jbe .L8                                    ;; if (ap_d < b) goto .L8
+6 vcvtsi2ssq %rsi, %xmm0, %xmm0              ;; convert b to float
+7 vmulss %xmm1, %xmm0, %xmm1                 ;; multiply b * a;
+8 vunpcklps %xmm1, %xmm1, %xmm1              ;; convert to double
+9 vcvtps2pd %xmm1, %xmm0
+10 ret
+11 .L8:
+12 vaddss %xmm1, %xmm1, %xmm1
+13 vcvtsi2ssq %rsi, %xmm0, %xmm0
+14 vaddss %xmm1, %xmm0, %xmm0
+15 vunpcklps %xmm0, %xmm0, %xmm0
+16 vcvtps2pd %xmm0, %xmm0
+17 ret
+
+Write a C version of funct3.
+
+double funct3(int *ap, double b, long c, float *dp)
+{
+    float a = *dp;
+    if (*ap > b) {
+        b = (double)c * (double)a;
+        return b;
+    }
+
+    a = a + (float)c;
+
+    return (double)a;
+}
+

@@ -1,0 +1,49 @@
+Answer the following for the structure declaration
+
+```c
+struct {
+    int *a;
+    float b;
+    char c;
+    short d;
+    long e;
+    double f;
+    int g;
+    char *h;
+} rec;
+```
+
+A. What are the byte offsets of all the fields in the structure?
+
+    int *a;      // offset 0 - 7
+    float b;     // offset 8 - 11
+    char c;      // offset 12 - 12
+    short d;     // offset 14 - 15
+    long e;      // offset 16 - 23
+    double f;    // offset 24 - 31
+    int g;       // offset 32 - 35
+    char *h;     // offset 40 - 47
+
+
+B. What is the total size of the structure?
+48 bytes
+
+C. Rearrange the fields of the structure to minimize wasted space, and then
+show the byte offsets and total size for the rearranged structure.
+
+48 bytes
+
+
+```c
+struct {
+    int *a;       // offset 0 - 7
+    long e;       // offset 8 - 15
+    double f;     // offset 16 - 23
+    char *h;      // offset 24 - 31
+    float b;      // offset 32 - 35
+    int g;        // offset 36 - 39
+    short d;      // offset 40 - 41
+    char c;       // offset 42
+} rec;
+```
+

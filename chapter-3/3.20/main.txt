@@ -1,0 +1,27 @@
+In the following C function, we have left the definition of operation OP incomplete:
+
+```
+#define OP /* Unknown operator */
+
+short arith(short x) {
+    return x OP 16;
+}
+```
+
+When compiled, gcc generates the following assembly code:
+
+short arith(short x)
+x in %rdi
+
+arith:
+leaq 15(%rdi), %rbx   -> rbx = x + 15
+testq %rdi, %rdi      -> x == 0
+cmovns %rdi, %rbx     -> cmove if not signed -> 
+sarq $4, %rbx         -> right shift by 4
+ret             
+
+A. What operation is OP?
+Ans:
+
+B. Annotate the code to explain how it works.
+Ans:

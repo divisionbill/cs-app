@@ -1,0 +1,45 @@
+Consider the following C functions:
+
+// that function seems to do:
+
+// by shifting 3 bytes left than right, we clear the 3 msb to zero
+// than cast to signed,  
+// its like a mod function, wrapping a number , but why cast to int?
+
+int fun1(unsigned word)
+{
+	return (int) ((word << 24) >> 24);
+}
+
+// by casting the shifted value to int the right shifting arithmetically
+// we fill the 3 msg with 1`s
+// but what that means?
+
+int fun2(unsigned word)
+{
+	return ((int) word << 24) >> 24;
+}
+
+Assume these are executed as a 32-bit program on a machine that uses two’scomplement arithmetic.
+Assume also that right shifts of signed values are performed arithmetically, while right shifts of unsigned values are performed logically.
+
+
+A. Fill in the following table showing the effect of these functions for several
+example arguments.
+You will find it more convenient to work with a hexadecimal representation. Just remember that hex digits 8 through F have their most significant bits equal to 1.
+
+
+     w              fun1(w)          fun2(w)
+---------------------------------------------------
+0x00000076        0x00000076         0x00000076
+0x87654321        0x00000021         0x00000021
+0x000000C9        0x000000C9         0xFFFFFFC9
+0xEDCBA987        0x00000087         0xFFFFFF87
+
+
+
+
+
+
+
+

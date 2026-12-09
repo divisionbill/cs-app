@@ -1,0 +1,45 @@
+For the following C function, the types of the four arguments are defined by
+
+```c
+typedef:
+
+double funct1(arg1_t p, arg2_t q, arg3_t r, arg4_t s)
+{
+    return p / (q + r) - s;
+}
+
+When compiled, gcc generates the following code:
+// double funct1(arg1_t p, arg2_t q, arg3_t r, arg4_t s)
+
+1 funct1:
+2 vcvtsi2ssq %rsi, %xmm2, %xmm2          ;; convert scalar inteter to float (64-bit) and save it to xmm2
+3 vaddss %xmm0, %xmm2, %xmm0             ;; add xmm2 to xmm0
+4 vcvtsi2ss %edi, %xmm2, %xmm2           ;; convert scalar integer to float (32-bit) and save it to xmm2
+5 vdivss %xmm0, %xmm2, %xmm0             ;; divide xmm0 by xmm2 and save it in xmm0 ?
+6 vunpcklps %xmm0, %xmm0, %xmm0          ;; cast xmm0 to double
+7 vcvtps2pd %xmm0, %xmm0
+8 vsubsd %xmm1, %xmm0, %xmm0             ;; subtract xmm1 by xmm0
+9 ret
+
+Determine the possible combinations of types of the four arguments (there
+may be more than one).
+
+first expression to compute is (q + r)
+then compute above result / p
+then sub aboce result by s
+
+Given that some operations seems to be inverse or maybe they are.
+But ignoring that I can say
+s is double because of the conversion before subtract
+and s was %xmm1 
+Given that we know there are two floating pointer and two integers
+We know we have a long an int an float and a double
+in the addition operation we have an long and a float, so
+either q or r is long 
+Given that p needs to be int and is stored in %edi
+
+                        long      float
+double funct1(int p, arg2_t q, arg3_t r, double s);
+
+Know my final veredict is either q or r can be float or long
+

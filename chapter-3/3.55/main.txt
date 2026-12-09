@@ -1,0 +1,10 @@
+8 .LC3:
+9 .long 0 Low-order 4 bytes of 32.0
+10 .long 1077936128 High-order 4 bytes of 32.0
+
+Show how the numbers declared at label .LC3 encode the number 32.0
+.
+
+low order is 0 so it maps to 0.0
+
+high order 

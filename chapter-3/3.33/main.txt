@@ -1,0 +1,31 @@
+A C function procprob has four arguments u, a, v, and b. Each is either a signed
+number or a pointer to a signed number, where the numbers have different sizes.
+The function has the following body:
+
+```
+*u += a;
+*v += b;
+return sizeof(a) + sizeof(b);
+```
+
+It compiles to the following x86-64 code:
+1 procprob:
+2 movslq %edi, %rdi    ;; sign extend from long to qword 
+3 addq %rdi, (%rdx)    ;; *u = (long)a;
+4 addb %sil, (%rcx)    ;; *v += b;
+5 movl $6, %eax        ;; eax =  4 + 2;
+6 ret
+
+Determine a valid ordering and types of the four parameters. There are two
+correct answers.
+
+Answer:
+
+a is %edi 
+b is %sil
+*u is (%rdx)
+*v is (%rcx)
+
+int procprob(int a, char b, long *v, long *u);
+
+

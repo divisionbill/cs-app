@@ -1,0 +1,47 @@
+
+short dw_loop(short x) {
+    short y = x/9;
+    short *p = &x;
+    short n = 4*x;
+
+    do {
+        x += y;
+        (*p) += 5;
+        n -= 2;
+    } while (n > 0);
+
+    return x;
+}
+
+gcc generates the following assembly code:
+
+// short dw_loop(short x)
+// x initially in %rdi
+
+1 dw_loop:                       ;; 
+2 movq %rdi, %rbx                ;; rbx = x
+3 movq %rdi, %rcx                ;; rcx (y) = x / 9
+4 idivq $9, %rcx                 ;;
+5 leaq (,%rdi,4), %rdx           ;; rdx(n) = 4 * x
+6 .L2:                           ;; .L2:
+7 leaq 5(%rbx,%rcx), %rcx        ;; rcx = 5 + y + x
+8 subq $1, %rdx                  ;; n = n - 2
+9 testq %rdx, %rdx               ;; test n 0 
+10 jg .L2                        ;; jump if n > 0
+11 rep; ret
+
+A. Which registers are used to hold program values x, y, and n?
+
+rbx  = x
+rcx = y
+rdx = n
+
+B. How has the compiler eliminated the need for pointer variable p and the
+pointer dereferencing implied by the expression (*p)+=5?
+
+the instruction leaq combines x = x + y and x = x + 5 in one instruction
+
+C. Add annotations to the assembly code describing the operation of the pro-
+gram, similar to those shown in Figure 3.19(c).
+
+

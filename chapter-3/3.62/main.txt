@@ -1,0 +1,76 @@
+The code that follows shows an example of branching on an enumerated type
+value in a switch statement. Recall that enumerated types in C are simply a way
+to introduce a set of names having associated integer values. By default, the values
+assigned to the names count from zero upward. In our code, the actions associated
+with the different case labels have been omitted.
+
+/* Enumerated type creates set of constants numbered 0 and upward */
+typedef enum {MODE_A, MODE_B, MODE_C, MODE_D, MODE_E} mode_t;
+
+                %rdi       %rsi        %edx
+long switch3(long *p1, long *p2, mode_t action)
+{
+    long result = 0;
+    switch(action) {
+        case MODE_A:
+            result = *p2
+            *p2 = *p1;
+            break;
+
+        case MODE_B:
+            result = *p1 + *p2;
+            *p1 = result;
+            break;
+
+        case MODE_C:
+            *p1 = 59;
+            result = *p2;
+            break;
+
+        case MODE_D:
+            *p1 = *p2
+        case MODE_E:
+            result = 27;
+            break;
+
+        default:
+            result = 12;
+}
+
+    return result;
+}
+
+The part of the generated assembly code implementing the different actions is
+shown in Figure 3.52. The annotations indicate the argument locations, the register
+values, and the case labels for the different jump destinations.
+Fill in the missing parts of the C code. It contained one case that fell through
+to another—try to reconstruct this.
+
+// p1 in %rdi, p2 in %rsi, action in %edx
+
+1 .L8: MODE_E
+2 movl $27, %eax      ;; result = 27
+3 ret
+4 .L3: MODE_A
+5 movq (%rsi), %rax    ;; result = *p2
+6 movq (%rdi), %rdx    ;; 
+7 movq %rdx, (%rsi)    ;; *p2 = *p1
+8 ret
+9 .L5: MODE_B
+10 movq (%rdi), %rax    ;; result = *p1 + *p2
+11 addq (%rsi), %rax    ;; 
+12 movq %rax, (%rdi)    ;; *p1 = result
+13 ret
+14 .L6: MODE_C
+15 movq $59, (%rdi)      ;; *p1 = 59;
+16 movq (%rsi), %rax     ;; result = *p2
+17 ret
+18 .L7: MODE_D
+19 movq (%rsi), %rax     ;; result = *p2
+20 movq %rax, (%rdi)     ;; *p1 = *p2
+21 movl $27, %eax        ;; result = 27;
+22 ret
+23 .L9: default
+24 movl $12, %eax         ;; result = 12
+25 ret
+

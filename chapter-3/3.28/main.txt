@@ -1,0 +1,43 @@
+A function test_two has the following overall structure:
+
+short test_two(unsigned short x)
+{
+    short val = 0;
+    short i;
+    for ( i = 1; i ? ?; i++) {
+        val += x;
+        x = x & 1;
+    }
+
+    return val;
+}
+
+The gcc C compiler generates the following assembly code:
+// test fun_b(unsigned test x)
+// x in %rdi
+
+1 test_two:
+2 movl $1, %edx                  // i = 1
+3 movl $65, %eax                 // val = 65
+4 .L10:                          
+5 movq %rdi, %rcx
+6 andl $1, %ecx
+7 addq %rax, %rax
+8 orq %rcx, %rax                 // val = val ^
+9 shrq %rdi Shift right by 1     // x = x >> 1
+10 addq $1, %rdx                 // i++
+11 jne .L10                      // i != ??
+12 rep; ret
+
+Reverse engineer the operation of this code and then do the following:
+
+A. Use the assembly-code version to fill in the missing parts of the C code.
+A: filled above
+
+B. Explain why there is neither an initial test before the loop nor an initial jump
+to the test portion of the loop.
+A: because of post increment
+
+C. Describe in English what this function computes.
+
+a: ?

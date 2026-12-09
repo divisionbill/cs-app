@@ -1,0 +1,37 @@
+Consider the following source code, where R, S, and T are constants declared with
+
+```c
+#define:
+long A[R][S][T];
+
+long store_ele(long i, long j, long k, long *dest)
+{
+    *dest = A[i][j][k];
+    return sizeof(A);
+}
+```
+
+In compiling this program, gcc generates the following assembly code:
+
+// long store_ele(long i, long j, long k, long *dest)
+// i in %rdi, j in %rsi, k in %rdx, dest in %rcx
+
+1 store_ele:
+2 leaq (%rsi,%rsi,2), %rax       ;; rax = j * 3
+3 leaq (%rsi,%rax,4), %rax       ;; rax = (j + (j * 3)) * 4
+4 movq %rdi, %rsi                ;; rsi = i
+5 salq $6, %rsi                  ;; rsi <<= 6
+6 addq %rsi, %rdi                ;; 
+7 addq %rax, %rdi
+8 addq %rdi, %rdx
+9 movq A(,%rdx,8), %rax
+10 movq %rax, (%rcx)
+11 movl $3640, %eax
+12 ret
+
+A. Extend Equation 3.1 from two dimensions to three to provide a formula for
+the location of array element A[i][j][k].
+
+B. Use your reverse engineering skills to determine the values of R, S, and T
+based on the assembly code.
+

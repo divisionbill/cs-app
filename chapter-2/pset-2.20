@@ -1,0 +1,7 @@
+Explain how Equation 2.5 applies to the entries in the table you generated when
+solving Problem 2.19
+
+Answer: 
+For a number that is less or equal than two compliment max and greater or equal to zero,
+there is no needed conversion, the number stays the same. 
+For a number that is less than zero (negative number) we apply the two compliment converstion x + 2**w where x is the number and w the bit width

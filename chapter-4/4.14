@@ -1,0 +1,27 @@
+Fill in the right-hand column of the following table to describe the processing of
+the popq instruction on line 7 of the object code in Figure 4.17.
+
+Will assume PC is at 0x100 and %rax has value 128 since the exercise does not specify anything
+
+                      Generic                               Specific
+-----------------------------------------------------------------------------------------
+Stage            |     popq rA                     |        popq %rax
+-----------------------------------------------------------------------------------------
+Fetch                  icode:ifun ← M1[PC]             icode:ifun <- M1[0x100] = 0xB0
+                       rA:rB      ← M1[PC + 1]         rA:rB      <- M1[0x101] = 0x0F
+                       valP       ← PC + 2             valP       <- 0x100 + 2 = 0x102
+-----------------------------------------------------------------------------------------
+Decode                 valA       ← R[%rsp]            valA       <- R[0x0] = 128
+                       valB       ← R[%rsp]            valB       <- R[0x0] = 128
+-----------------------------------------------------------------------------------------
+Execute                valE       ← valB + 8           valE       <- 128 + 8 = 136
+-----------------------------------------------------------------------------------------
+Memory                 valM       ← M8[valA]           valM       <- M8[128]
+-----------------------------------------------------------------------------------------
+Write back             R[%rsp]    ← valE               R[0x4]     <- 136
+                       R[rA]      ← valM               R[0x0]     <- 128
+-----------------------------------------------------------------------------------------
+PC update              PC         ← valP               PC <- 0x102
+
+What effect does this instruction execution have on the registers and the PC?
+It first write the value that was at stack pointer into rax, then increment stack pointer, PC is updated normally on PC update stage

@@ -1,0 +1,37 @@
+An alternate rule for translating if statements into goto code is as follows:
+
+t = test-expr;
+if (t)
+goto true;
+else-statement
+goto done;
+true:
+then-statement
+done:
+
+
+A. Rewrite the goto version of absdiff_se based on this alternate rule.
+
+long absdiff_goto(long x, long y) {
+    long result;
+    int t = x < y;
+    if (t)
+        goto true;
+
+    // else
+    ge_cnt++;
+    result = x - y;
+    goto done;
+
+    true:
+    lt_cnt++;
+    result = y -x;
+
+    done:
+    return result;
+}
+
+B. Can you think of any reasons for choosing one rule over the other?
+
+Its cleaner than regular goto
+

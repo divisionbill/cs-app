@@ -1,0 +1,38 @@
+Consider the following C function, where EXPR is a macro defined with #define:
+
+```
+double simplefun(double x) {
+    return EXPR(x);
+}
+```
+
+Below, we show the AVX2 code generated for different definitions of EXPR,
+where value x is held in %xmm0. All of them correspond to some useful operation on
+floating-point values. Identify what the operations are. Your answers will require
+you to understand the bit patterns of the constant words being retrieved from
+memory.
+
+A.
+1 vmovsd .LC1(%rip), %xmm1              ;; loads  value into xmm1
+2 vandpd %xmm1, %xmm0, %xmm0            ;; x & value;
+3 .LC1:
+4 .long 4294967295                      ;; value is 0x7fffffffffffffff
+5 .long 2147483647                      ;; so value is a all bits sets mask on the low order and all zeroes on high order
+6 .long 0                               ;;  than could means that its used to clear the upper part of the register with zeroes
+7 .long 0                               ;; meaning to truncate the value to 16 bytes ??
+
+what that 
+
+B.
+1 vxorpd %xmm0, %xmm0, %xmm0 ;; sets x to 0  (x ^ x)
+Used to zero out a floating point number
+
+C.
+1 vmovsd .LC2(%rip), %xmm1
+2 vxorpd %xmm1, %xmm0, %xmm0
+3 .LC2:
+4 .long 0
+5 .long -2147483648                 ;; value is basically the last bit set on the low order 
+6 .long 0                           ;; maybe it could be used to turn value negative???
+7 .long 0
+

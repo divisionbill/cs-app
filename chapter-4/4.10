@@ -1,0 +1,20 @@
+Suppose you want to implement a word-level equality circuit using the exclusive-
+or circuits from Problem 4.9 rather than from bit-level equality circuits. Design
+such a circuit for a 64-bit word consisting of 64 bit-level exclusive-or circuits and
+two additional logic gates.
+
+a[63]----
+         |____
+         _____ |XOR|->|NOT|-------
+         |                       |
+b[63]----                        |
+                                 |___
+...
+... -------------------------------- | AND | -> OUTPUT 
+
+                                 ____
+a[63]----                        |
+         |____                   |
+         _____ |XOR|->|NOT|-------
+         |
+b[63]----

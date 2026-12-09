@@ -1,0 +1,37 @@
+In the following code, A and B are constants defined with #define:
+
+typedef struct {
+    int x[A][B];   // total size is 184, int is 4 bytes and we know B is between 5 and 7
+    long y;        // that means 5 * (A * 4) = 184 -> 5A + 20 = 184 -> 5A = 164 -> A = 164 / 5 -> A = 
+} str1;
+
+// 8 * (A * 4) = 184
+// 8A + 32 = 184
+// 8A = 152
+// A = 152 / 8
+// A = 19
+
+typedef struct {
+    char array[B]; // can be 5 to 7 
+    int t;         // offset 8
+    short s[A];    // offset 16
+    long u;        // offset 32
+} str2;
+
+void setVal(str1 *p, str2 *q) {
+    long v1 = q->t;
+    long v2 = q->u;
+    p->y = v1 + v2;
+}
+
+// void setVal(str1 *p, str2 *q)
+// p in %rdi, q in %rsi
+
+1 setVal:
+2 movslq 8(%rsi), %rax         rax = q->t
+3 addq 32(%rsi), %rax          rax = q->t + q->u
+4 movq %rax, 184(%rdi)         p->y = q->t + q->u
+5 ret
+
+What are the values of A and B? (The solution is unique.)
+A = 19 B = 8

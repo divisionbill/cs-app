@@ -1,0 +1,23 @@
+word Min3 = [
+    A <= B && A <= C : A;
+    B <= A && B <= C : B;
+    1 : C;
+];
+
+Write HCL code describing a circuit that for word inputs A, B, and C selects the
+median of the three values. That is, the output equals the word lying between the
+minimum and maximum of the three inputs.
+
+Answer:
+
+word Med3 [
+    A >= B && A <= C : A;
+    A >= C && A <= B : A;
+
+
+    B >= A && B <= C : B;
+    B >= C && B <= A : B;
+
+    1 : C;
+];
+

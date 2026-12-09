@@ -1,0 +1,17 @@
+
+Suppose xP, the address of short integer array P, and long integer index i are stored
+in registers %rdx and %rcx, respectively. For each of the following expressions, give
+its type, a formula for its value, and an assembly-code implementation. The result
+should be stored in register %rax if it is a pointer and register element %ax if it has
+data type short.
+
+short P[N] in %rdx
+int i in %rcx
+
+Expression       |   Type      | Value                         | Assembly code
+---------------------------------------------------------------------------
+P[1]             |    short    | M[xP + (1 * 2)]               | movw 2(%rdx), %ax
+P + 3 + i        |    short *  | xP + (3 * 2) + (i * 2)        | leaw 6(%rdx, %rcx, 2), %rax
+P[i * 6 - 5]     |    short    | M[xP + (i * 6 - 5) * 2]       | movw  ???(%rdx, %rcx, 2), %ax
+P[2]             |    short    | M[xp + (2 * 2)]               | movw  4(%rdx), %ax
+&P[i + 2]        |    short *  | M[xP + (i + 2) * 2]           | leaw  4(%rx, %rcx, 2), %rax

@@ -1,0 +1,35 @@
+The following code computes the 128-bit product of two 64-bit signed values x and y and stores the result in memory:
+
+typedef __int128 int128_t;
+
+                (%rdi)          %rsi        %rdx
+void store_prod(int128_t *dest, int64_t x, int64_t y)
+{
+    *dest = x * (int128_t) y;
+}
+
+Gcc generates the following assembly code implementing the computation:
+
+1 store_prod:
+2 movq %rdx, %rax               ;; load y into %rax
+3 cqto                          ;; cast %rax into %rdx:%rax (cast to 128 bits)
+4 movq %rsi, %rcx               ;; load x into %rcx
+5 sarq $63, %rcx                ;; x = x >> 63
+6 imulq %rax, %rcx              ;; x = x * %rax  ;; multiply sign of x by lower part of y
+7 imulq %rsi, %rdx              ;; y = x * y
+8 addq %rdx, %rcx               ;; x = x * y
+9 mulq %rsi                     ;; 
+10 addq %rcx, %rdx
+11 movq %rax, (%rdi)
+12 movq %rdx, 8(%rdi)
+13 ret
+
+This code uses three multiplications for the multiprecision arithmetic required to implement 128-bit arithmetic on a 64-bit machine.
+Describe the algorithm used to compute the product, and annotate the assembly code to show how it realizes
+your algorithm. Hint: When extending arguments of x and y to 128 bits, they can
+be rewritten as x = 2 64 . x h + x l and y = 2 64 . y h + y l, where x h, x l, y h, and y l are 64-
+bit values. Similarly, the 128-bit product can be written as p = 2 64 . ph + pl, where
+ph and pl are 64-bit values. Show how the code computes the values of p h and pl
+in terms of x h, x l, y h, and y l.
+
+too difficult

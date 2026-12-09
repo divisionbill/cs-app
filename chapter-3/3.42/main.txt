@@ -1,0 +1,48 @@
+
+The following code shows the declaration of a structure of type ACE and the
+prototype for a function test:
+
+```c
+struct ACE {
+short v;
+struct ACE *p;
+};
+
+short test(struct ACE *ptr);
+```
+When the code for fun is compiled, gcc generates the following assembly code:
+
+// short test(struct ACE *ptr)
+// ptr in %rdi
+
+1 test:
+2 movl $1, %eax            ;; set an variable to be used as return to 1 (int result = 1)
+3 jmp .L2                  ;; goto .L2
+4 .L3:
+5 imulq (%rdi), %rax       ;; result *= ptr->v
+6 movq 2(%rdi), %rdi       ;; ptr = ptr->p
+7 .L2:
+8 testq %rdi, %rdi        ;; test ptr:0
+9 jne .L3                 ;; loop if ptr != 0
+10 rep; ret
+
+A. Use your reverse engineering skills to write C code for test.
+
+Obs: I noted the return value does not match assembly 
+
+short test(struct ACE *ptr)
+{
+    int result = 1;
+    while (ptr != NULL)
+    {
+        result *= ptr->v;
+        ptr = ptr->p;
+    }
+
+    return result;
+}
+
+B. Describe the data structure that this structure implements and the operation
+performed by test.
+Its a node of a linked list, and the function multiplies every node value of the linked list;
+

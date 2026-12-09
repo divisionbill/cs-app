@@ -1,0 +1,73 @@
+Starting with C code of the form
+
+```
+short test(short x, short y) {
+    short val = ___;
+    if (___)
+    {
+        if (___)
+        {
+            val = ___;
+        }
+        else
+        {
+            val = ___;
+        }
+    }
+    else if (___)
+    {
+        val = ___;
+    }
+
+    return val;
+}
+```
+
+gcc generates the following assembly code:
+
+short test(short x, short y)
+x in %rdi, y in %rsi
+
+test:
+leaq 12(%rsi), %rbx      ;; val = y + 12
+
+testq %rdi, %rdi         ;; if x < 0
+jge .L2                  
+
+movq %rdi, %rbx          ;; val = x
+imulq %rsi, %rbx         ;; val = x * y
+
+movq %rdi, %rdx           ;; rdx = x
+orq %rsi, %rdx            ;; rdx = x | y
+cmpq %rsi, %rdi           ;; if y >= x
+cmovge %rdx, %rbx         ;; val = x | y
+ret
+.L2:             
+idivq %rsi, %rdi          ;; if (y / x) >= 10
+cmpq $10, %rsi
+cmovge %rdi, %rbx          val = y / x
+ret
+
+Answer:
+```
+short test(short x, short y) {
+    short val = ___;
+    if (___)
+    {
+        if (___)
+        {
+            val = ___;
+        }
+        else
+        {
+            val = ___;
+        }
+    }
+    else if (___)
+    {
+        val = ___;
+    }
+
+    return val;
+}
+```

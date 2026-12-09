@@ -1,0 +1,46 @@
+For the following C code, the expressions val1–val4 all map to the program values i, f, d, and l:
+
+```c
+double fcvt2(int *ip, float *fp, double *dp, long l)
+{
+    int i = *ip; float f = *fp; double d = *dp;
+    *ip = (int) val1;
+    *fp = (float) val2;
+    *dp = (double) val3;
+    return (double) val4;
+}
+```
+
+Determine the mapping, based on the following x86-64 code for the function:
+
+// double fcvt2(int *ip, float *fp, double *dp, long l)
+// ip in %rdi, fp in %rsi, dp in %rdx, l in %rcx
+
+Result returned in %xmm0
+
+1 fcvt2:
+2 movl (%rdi), %eax                     ;; i = *ip
+3 vmovss (%rsi), %xmm0                  ;; f = *fp
+4 vcvttsd2si (%rdx), %r8d               ;; convert d to int
+5 movl %r8d, (%rdi)                     ;; store it in *ip
+6 vcvtsi2ss %eax, %xmm1, %xmm1          ;; convert i to float 
+7 vmovss %xmm1, (%rsi)                  ;; store it in *fp
+8 vcvtsi2sdq %rcx, %xmm1, %xmm1         ;; convert l to double
+9 vmovsd %xmm1, (%rdx)                  ;; store it id *dp
+10 vunpcklps %xmm0, %xmm0, %xmm0        ;; convert f to double (not sure)
+11 vcvtps2pd %xmm0, %xmm0               ;; store  it on return register
+12 ret
+
+Answer:
+
+```c
+double fcvt2(int *ip, float *fp, double *dp, long l)
+{
+    int i = *ip; float f = *fp; double d = *dp;
+    *ip = (int) d;
+    *fp = (float) i;
+    *dp = (double) l;
+
+    return (double) f;
+}
+```

@@ -1,0 +1,13 @@
+We can represent a bit pattern of length w = 4 with a single hex digit. For a two’scomplement interpretation of these digits, fill in the following table to determine
+the additive inverses of the digits shown:
+
+      x                -t4 x
+------------------------------------------
+  Hex   Decimal      Decimal   Hex
+------------------------------------------
+   2      2            14       E
+   3      3            13       D 
+   9     -7             7       7         
+   B     -5             5       5
+   C     -4             4       4
+

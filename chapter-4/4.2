@@ -1,0 +1,30 @@
+For each byte sequence listed, determine the Y86-64 instruction sequence it en-
+codes. If there is some invalid byte in the sequence, show the instruction sequence
+up to that point and indicate where the invalid value occurs. For each sequence,
+we show the starting address, then a colon, and then the byte sequence.
+
+A. 0x100: 30 f3 fc ff ff ff ff ff ff ff 40 63 00 08 00 00 00 00 00 00
+B. 0x200: a0 6f 80 0c 02 00 00 00 00 00 00 00 30 f3 0a 00 00 00 00 00 00 00
+C. 0x300: 50 54 07 00 00 00 00 00 00 00 10 f0 b0 1f
+D. 0x400: 61 13 73 00 04 00 00 00 00 00 00 00
+E. 0x500: 63 62 a0 f0
+
+
+addr   |             instruction                 |  assembly
+-------------------------------------------------------------------------------
+0x100: 30 f3 fc ff ff ff ff ff ff ff                irmovq $-4, %rbx
+0x10A: 40 63 00 08 00 00 00 00 00 00                rmmovq %rsi, 0x800(%rbx)
+0x115: a0 6f                                        pushq %rsi
+0x117: 80 0c 02 00 00 00 00 00 00                   call  0x000000000000020c
+0x123: 00                                           halt               
+f3 0a 00 00 00 00 00 00 00                          (from here, next byte does not map for any instruction, but since the computer halted, no exception??)
+0x300: 50 54 07 00 00 00 00 00 00 00 10 f0 b0 1f
+0x400: 61 13 73 00 04 00 00 00 00 00 00 00
+0x500: 63 62 a0 f0
+ 
+
+0x08 00
+
+
+0000 1000 0000 0000 
+

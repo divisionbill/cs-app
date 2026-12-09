@@ -1,0 +1,69 @@
+The functions intlen, len, and iptoa provide a very convoluted way to compute
+the number of decimal digits required to represent an integer. We will use this as
+a way to study some aspects of the gcc stack protector facility.
+
+int len(char *s) {
+    return strlen(s);
+}
+
+void iptoa(char *s, long *p) {
+    long val = *p;
+    sprintf(s, "%ld", val);
+}
+
+int intlen(long x) {
+    long v;
+    char buf[12];
+    v = x;
+    iptoa(buf, &v);
+    return len(buf);
+}
+
+The following show portions of the code for intlen, compiled both with and
+without stack protector:
+
+(a) Without protector
+
+// int intlen(long x)
+// x in %rdi
+
+1 intlen:
+2 subq $40, %rsp          // allocated 40 bytes into stack
+3 movq %rdi, 24(%rsp)     // move x to stack 
+leaq 24(%rsp), %rsi       // get pointer to x as 2nd arg
+5 movq %rsp, %rdi         // move buf to 1st arg
+6 call iptoa              // call func
+
+
+
+(b) With protector
+
+// int intlen(long x)
+// x in %rdi
+
+1 intlen:
+2 subq $56, %rsp          // allocate 56 bytes onto stack
+3 movq %fs:40, %rax       // load canary value
+4 movq %rax, 40(%rsp)     // move canary value to stack at %rsp + 40
+5 xorl %eax, %eax         // clear it
+6 movq %rdi, 8(%rsp)      //  move x to stack + 8
+7 leaq 8(%rsp), %rsi      // get pointer to x as 2nd arg
+8 leaq 16(%rsp), %rdi     // get buf for 1st arg
+9 call iptoa             //  call func
+
+v at %rsp + 8
+buf at %rsp + 16
+canary at + %rsp + 40
+
+A. For both versions: What are the positions in the stack frame for buf, v, and
+(when present) the canary value?
+
+without protector:
+v at %rsp + 24
+buf at %rsp
+no canary
+
+B. How does the rearranged ordering of the local variables in the protected
+code provide greater security against a buffer overrun attack?
+
+v is before buf, so if it does not get overrun

@@ -1,0 +1,10 @@
+For each of the following lines of assembly language, determine the appropriate
+instruction suffix based on the operands. (For example, mov can be rewritten as
+movb, movw, movl, or movq.)
+
+movl   %eax, (%rsp)         moving a 32-bit value from register into memory 
+movw   (%rax), %dx          moving a 16-bit value from memory into an  16-bit register
+movb   $0xFF, %bl           moving a 8bit constant into an 8bit register
+movb   (%rsp,%rdx,4), %dl   moving an 8bit value from memory into an 8-bit register
+movq   (%rdx), %rax         moving a 64-bit value from memory into 64-bit register
+movw   %dx, (%rax)          moving a 16-bit value from register into memory

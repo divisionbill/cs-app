@@ -1,0 +1,26 @@
+Fill in the right-hand column of the following table to describe the processing of
+the irmovq instruction on line 4 of the object code in Figure 4.17:
+                  Generic                    Specific
+----------------------------------------------------------------------
+Stage    |       irmovq V, rB           |  irmovq $128, %rsp
+----------------------------------------------------------------------
+Fetch    |  icode:ifun ← M1[PC]             icode:ifun <- M1[0x100] =  0x30
+            rA:rB      ← M1[PC + 1]         rA:rB      <- M1[0x101] =  0xF4
+            valC       ← M8[PC + 2]         valC       <- M8[0x102] =  0x0000000000000080 (128)
+            valP       ← PC + 10            valP       <- 0x100 + 10 = 0x10A
+-----------------------------------------------------------------------
+Decode
+-----------------------------------------------------------------------
+Execute         valE ← 0 + valC             valE <- 0 + 128
+------------------------------------------------------------------------
+Memory
+------------------------------------------------------------------------
+Write back      R[rB] ← valE                 R[%rsp] <- 128
+-------------------------------------------------------------------------
+PC update       PC ← valP                    PC <- 0x10A
+-------------------------------------------------------------------------
+
+How does this instruction execution modify the registers and the PC?
+A:
+Modifies the register on the write back stage,
+Modifies the PC on the PC update stage

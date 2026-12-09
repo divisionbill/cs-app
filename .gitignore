@@ -1,0 +1,17 @@
+# Binários gerados pelos exercícios
+*.o
+a.out
+.vs/
+build/
+/chapter-2/test
+/chapter-3/3.22/main
+/chapter-3/3.2.2/mstore.o
+/chapter-3/3.2.2/prog
+/chapter-3/3.2/p
+/chapter-3/3.71/good-echo
+/chapter-3/3.73/main
+# Restos de redirecionamento no shell
+/0003/2
+/0026/2
+/0205/;
+/chapter-2/2

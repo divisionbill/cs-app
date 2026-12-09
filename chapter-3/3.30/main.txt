@@ -1,0 +1,56 @@
+In the C function that follows, we have omitted the body of the switch statement.
+In the C code, the case labels did not span a contiguous range, and some cases had
+multiple labels.
+
+void switch2(short x, short *dest) {
+    short val = 0;
+    switch (x) {
+        .
+        .
+        . Body of switch statement omitted
+    }
+    *dest = val;
+}
+
+In compiling the function, gcc generates the assembly code that follows for
+the initial part of the procedure, with variable x in %rdi:
+
+// void switch2(short x, short *dest)
+// x in %rdi
+
+1 switch2:
+2 addq $2, %rdi          ;; x = x + 2    
+3 cmpq $8, %rdi          ;; cmp x:8
+4 ja .L2                 ;; jmp if x > 8 to L2 (some reason L2 is nowhere to be found)
+5 jmp *.L4(,%rdi,8)
+
+It generates the following code for the jump table:
+
+1 .L4:
+2 .quad .L9
+3 .quad .L5
+4 .quad .L6
+5 .quad .L7
+6 .quad .L2
+7 .quad .L7
+8 .quad .L8
+9 .quad .L2
+10 .quad .L5
+
+Based on this information, answer the following questions:
+
+A. What were the values of the case labels in the switch statement?
+
+void switch2(short x, short *dest) {
+    short val = 0;
+    switch (x) {
+        case 
+
+        default:
+            
+
+    }
+    *dest = val;
+}
+
+B. What cases had multiple labels in the C code?

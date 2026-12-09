@@ -1,0 +1,20 @@
+We can represent a bit pattern of length w = 4 with a single hex digit. For an
+unsigned interpretation of these digits, use Equation 2.12 to fill in the following
+table giving the values and the bit representations (in hex) of the unsigned additive
+inverses of the digits shown.
+
+
+
+       x                 -u/4 x
+--------------------------------------------
+    Hex  Decimal      Decimal   Hex
+--------------------------------------------
+     1      1           15       F
+     4      4           11       B
+     7      7            9       9
+     A     10            6       6
+     E     14            2       2
+
+
+
+

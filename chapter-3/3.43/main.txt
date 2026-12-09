@@ -1,0 +1,58 @@
+Suppose you are given the job of checking that a C compiler generates the proper
+code for structure and union access. You write the following structure declaration:
+
+typedef union {
+    struct {
+        long u;
+        short v;
+        char w;
+    } t1;
+    struct {
+        int a[2];  // 8 bytes
+        char *p;   // 8 bytes
+    } t2;
+} u_type;
+
+-----------------------------------------
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+-----------------------------------------
+|       |       |    |
+t1.u    |      t1.v  t1.w
+|       |       |
+t2.a[0] t2.a[1] t2.p
+
+You write a series of functions of the form
+
+void get(u_type *up, type *dest) {
+    *dest = expr;
+}
+
+with different access expressions expr and with destination data type type set
+according to type associated with expr. You then examine the code generated
+when compiling the functions to see if they match your expectations.
+
+Suppose in these functions that up and dest are loaded into registers %rdi and
+%rsi, respectively. Fill in the following table with data type type and sequences of
+one to three instructions to compute the expression and store the result at dest.
+
+expr                       type                 Code
+----------------------------------------------------------------------
+up->t1.u                   long             movq (%rdi), %rax
+                                            movq %rax, (%rsi)
+----------------------------------------------------------------------
+up->t1.v                   short            movw 8(%rdi), %ax
+                                            movw %ax, (%rsi)
+----------------------------------------------------------------------
+&up->t1.w                  char             leaq 10(%rdi), %rax
+                                            movb %rax, (%rsi)
+----------------------------------------------------------------------
+up->t2.a                   int *            leaq (%rdi), %rax
+                                            movq %rax, (%rsi)
+----------------------------------------------------------------------
+up->t2.a[up->t1.u]         long             movq (%rdi), %rdx
+                                            movl (%rdi, %rdx, 4), %eax
+                                            movl  %eax, (%rsi)
+----------------------------------------------------------------------
+*up->t2.p                  char             movq 8(%rdi), %rax      
+                                            movb (%rax), %al
+                                            movb %al, (%rsi)

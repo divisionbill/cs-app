@@ -1,0 +1,18 @@
+It is common to find assembly-code lines of the form
+
+xorq %rcx, %rcx
+
+in code that was generated from C where no exclusive-or operations were
+present.
+
+A. Explain the effect of this particular exclusive-or instruction and what useful
+operation it implements.
+A: xoring a register by itself set the register to 0
+
+B. What would be the more straightforward way to express this operation in
+assembly code?
+A: movq $0, %rcx
+
+C. Compare the number of bytes to encode any two of these three different
+implementations of the same operation.
+A: xorq is encoded on 2 bytes, while movq takes 10 bytes

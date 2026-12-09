@@ -1,0 +1,44 @@
+For C code having the general form
+
+short loop_while(short a, short b)
+{
+    short result = ___;
+    while (__) {
+        result = ___;
+        a = ___;
+    }
+
+    return result;
+}
+
+gcc, run with command-line option -Og, produces the following code:
+
+// short loop_while(short a, short b)
+// a in %rdi, b in %rsi
+
+1 loop_while:                ;; function label
+2 movl $0, %eax              ;; result = 0
+3 jmp .L2                    ;; jump to .L2
+4 .L3:                       ;; .L3
+5 leaq (,%rsi,%rdi), %rdx    ;;  
+6 addq %rdx, %rax            ;; result = result + (a * b)
+7 subq $1, %rdi              ;; a = a - 1
+8 .L2:                       ;; .L2
+9 cmpq %rsi, %rdi            ;; cmp b:a
+10 jg .L3                    ;; while b > a
+11 rep; ret
+
+We can see that the compiler used a jump-to-middle translation, using the jmp
+instruction on line 3 to jump to the test starting with label .L2. Fill in the missing
+parts of the C code.
+
+short loop_while(short a, short b)
+{
+    short result = 0;
+    while (a > b) {
+        result = result + a * b;
+        a = a - 1; 
+    }
+
+    return result;
+}

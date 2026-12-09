@@ -1,0 +1,31 @@
+Write goto code for a function called fibonacci to print fibonacci numbers using
+a while loop. Apply the guarded-do transformation.
+
+```c
+#include <stdio.h>
+
+void fibonacci(int n)
+{
+    if (n == 0)
+        goto end;
+
+    int a = 0, b = 1, temp;
+    printf("%d\n", a);
+    n = n - 1;
+
+loop:
+    if (n == 0)
+        goto end;
+
+    printf("%d\n", b);
+    temp = a + b;
+    a = b;
+    b = temp;
+
+    n = n - 1;
+    goto loop;
+
+end:
+    return;
+}
+```

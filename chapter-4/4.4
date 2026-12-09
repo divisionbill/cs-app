@@ -1,0 +1,50 @@
+Write Y86-64 code to implement a recursive product function rproduct, based
+on the following C code:
+
+```c
+long rproduct(long *start, long count)
+{
+    if (count <= 1)
+        return 1;
+
+    return *start * rproduct(start + 1, count - 1);
+}
+```
+
+Use the same argument passing and register saving conventions as x86-64 code
+does. You might find it helpful to compile the C code on an x86-64 machine and
+then translate the instructions to Y86-64.
+
+
+rproduct:
+
+irmovq $1, %r8        ;; r8 = 1 
+rrmovq %rsi, %r9      ;; r9 = count
+subq %r8, %r9         ;; count - 1 set CC
+jle base              ;;  if count <= 1 goto base
+
+rrmovq %rdi, %rdx     ;; save start
+iaddq $8, %rdi        ;; start + 1
+iaddq $-1, %rsi       ;; count - 1
+call rproduct
+
+rrmovq (%rdx), %rdi      ;; set rdi to old start
+rrmovq %rax, %rsi      ;; set rsi to result from rproduct
+call mul              ;; multiply
+ret
+
+base:
+irmovq $1, %rax         ;; return 1 (base case)
+ret
+
+mul:
+xorq %rax, %rax       ;; set result to 0
+loop:
+andq %rsi, %rsi       ;; check if rsi is 0
+je done               ;; jmp if rsi == 0
+addq %rdi, %rax       ;; result += %rdi
+iaddq $-1, %rsi       ;; %rsi--
+jmp loop
+done:
+ret
+
